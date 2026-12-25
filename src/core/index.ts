@@ -1,3 +1,4 @@
 export * from './types';
 export * from './engine';
 export * from './schedules';
+export * from './detection';

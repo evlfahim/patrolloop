@@ -1,5 +1,6 @@
 import type { GameState, Input, Level, Vec, Facing, ScheduleEntry } from './types';
 import { scheduleEntryAt } from './schedules';
+import { visionDetects, noiseDetects, ALERT_TICKS } from './detection';
 
 const DELTAS: Record<Exclude<Input, 'wait'>, Vec> = {
   up: { x: 0, y: -1 },
@@ -55,26 +56,27 @@ export class PatrolLoopEngine {
   step(state: GameState, input: Input): GameState {
     if (state.status !== 'playing') return { ...state, player: { ...state.player }, trail: [...state.trail] };
     // Fixed system order: player → guards → vision → noise → trail
-    let next = this.stagePlayer(state, input);
-    next = this.stageGuards(next);
-    next = this.stageVision(next);
-    next = this.stageNoise(next);
+    const { state: afterPlayer, moved } = this.stagePlayer(state, input);
+    let next = this.stageGuards(afterPlayer);
+    next = this.stageVision(next, moved);
+    next = this.stageNoise(next, moved);
     next = this.stageTrail(next);
     if (sameVec(next.player, this.level.exit)) next.status = 'won';
     return next;
   }
 
-  private stagePlayer(state: GameState, input: Input): GameState {
+  private stagePlayer(state: GameState, input: Input): { state: GameState; moved: boolean } {
     const next: GameState = { ...state, tick: state.tick + 1, player: { ...state.player }, trail: [...state.trail] };
+    let moved = false;
     if (input !== 'wait') {
       const d = DELTAS[input];
       const nx = next.player.x + d.x;
       const ny = next.player.y + d.y;
       const inBounds = nx >= 0 && ny >= 0 && nx < this.level.width && ny < this.level.height;
       const isWall = this.level.walls.some(w => w.x === nx && w.y === ny);
-      if (inBounds && !isWall) next.player = { x: nx, y: ny };
+      if (inBounds && !isWall) { next.player = { x: nx, y: ny }; moved = true; }
     }
-    return next;
+    return { state: next, moved };
   }
 
   private stageGuards(state: GameState): GameState {
@@ -82,14 +84,37 @@ export class PatrolLoopEngine {
     return state;
   }
 
-  private stageVision(state: GameState): GameState {
-    // Vision/detection rules wired in step 5.
+  private stageVision(state: GameState, _moved: boolean): GameState {
+    // Vision detection: any guard whose cone covers the player with LOS clear.
+    for (const g of this.level.guards) {
+      if (visionDetects(this.level, g, state.tick, state.player)) {
+        return this.raiseAlert(state, g.id);
+      }
+    }
+    return this.tickAlert(state);
+  }
+
+  private stageNoise(state: GameState, moved: boolean): GameState {
+    // Noise detection: guard within radius of a player who moved this tick.
+    if (moved) {
+      for (const g of this.level.guards) {
+        if (noiseDetects(this.level, g, state.tick, state.player, moved)) {
+          return this.raiseAlert(state, g.id);
+        }
+      }
+    }
     return state;
   }
 
-  private stageNoise(state: GameState): GameState {
-    // Noise radius rules wired in step 5.
-    return state;
+  private raiseAlert(state: GameState, guardId: string): GameState {
+    return { ...state, alert: { guardId, ticksLeft: ALERT_TICKS } };
+  }
+
+  private tickAlert(state: GameState): GameState {
+    if (!state.alert) return state;
+    const ticksLeft = state.alert.ticksLeft - 1;
+    if (ticksLeft <= 0) return { ...state, alert: null, status: 'lost' };
+    return { ...state, alert: { ...state.alert, ticksLeft } };
   }
 
   private stageTrail(state: GameState): GameState {
