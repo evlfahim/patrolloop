@@ -1,0 +1,20 @@
+{
+  "name": "patrolloop",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "validate": "vitest run --dir tests",
+    "solve": "vitest run --dir tests",
+    "verify": "npm test"
+  },
+  "devDependencies": {
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
