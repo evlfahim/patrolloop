@@ -10,6 +10,16 @@
       canvas { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; image-rendering: pixelated; }
       .hint { color: #8b949e; font-size: 13px; }
       #status { font-family: monospace; color: #58a6ff; }
+      .timeline { margin-top: 12px; text-align: left; background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 10px; }
+      .timeline-head { display: flex; justify-content: space-between; font-size: 12px; color: #8b949e; margin-bottom: 6px; }
+      .timeline-slider { width: 100%; }
+      .timeline-ribbon { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+      .timeline-row { display: flex; align-items: center; gap: 8px; }
+      .timeline-label { width: 90px; font-family: monospace; font-size: 11px; color: #d29922; }
+      .timeline-cells { display: flex; gap: 2px; flex-wrap: wrap; }
+      .timeline-cell { font-family: monospace; font-size: 9px; padding: 2px 4px; background: #21262d; border-radius: 4px; color: #8b949e; }
+      .timeline-cell.playhead { background: #58a6ff; color: #0d1117; font-weight: 700; }
+      .timeline-preview { margin-top: 8px; font-family: monospace; font-size: 11px; color: #3fb950; }
     </style>
   </head>
   <body>
