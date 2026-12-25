@@ -5,3 +5,4 @@ export * from './detection';
 export * from './trail';
 export * from './solver';
 export * from './seed';
+export * from './renderer';
