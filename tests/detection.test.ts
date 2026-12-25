@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { PatrolLoopEngine, losClear } from '../src/core/index';
-import type { Level, Input } from '../src/core/index';
+import type { Level } from '../src/core/index';
 
 function baseLevel(guards: Level['guards']): Level {
   return {

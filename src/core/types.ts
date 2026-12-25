@@ -36,4 +36,8 @@ export interface GameState {
   status: 'playing' | 'won' | 'lost';
   trail: TrailEntry[];
   alert: AlertState | null;
+  /** Actual positions of tracker guards (derived from trail); patrol guards always use schedule. */
+  trackers: Record<string, Vec>;
+  /** Ticks each tracker has spent off its published schedule cell. */
+  deviation: Record<string, number>;
 }
