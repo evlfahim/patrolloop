@@ -53,7 +53,7 @@ export function computeScore(level: Level, input: Input[], rewinds = 0): ScoreBr
     accuracy,
     rewinds,
     rewindCost,
-    seed: SeedCodec.encode(level.id, input),
+    seed: SeedCodec.encode(level, input),
     won: state.status === 'won',
     score,
   };

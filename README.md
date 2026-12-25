@@ -53,13 +53,14 @@ The tick loop runs at a fixed timestep (4 ticks/sec); rendering interpolates bet
 A seed is a base64url-encoded JSON payload:
 
 ```json
-{ "v": 1, "level": "level-1", "input": "dddddrrrrr" }
+{ "v": 2, "level": "level-1", "input": "dddddrrrrr", "hash": "ec51f647" }
 ```
 
 - `level` — the level id the seed was recorded against.
 - `input` — one char per tick: `u` up, `d` down, `l` left, `r` right, `w` wait.
+- `hash` — the expected final state hash; `SeedCodec.replay` re-runs the input and throws if the replayed hash does not match.
 
-`SeedCodec.encode(levelId, inputs)` produces the seed; `SeedCodec.decode(seed)` parses it; `SeedCodec.replay(seed, level)` decodes, replays the input through the engine, and returns the final state + hash (throws if the level id mismatches). The win screen shows the seed with a copy-seed button.
+`SeedCodec.encode(level, inputs)` produces the seed; `SeedCodec.decode(seed)` parses it; `SeedCodec.replay(seed, level)` decodes, replays the input through the engine, and returns the final state + hash (throws if the level id mismatches or the replayed hash differs from the embedded hash). The win screen shows the seed with a copy-seed button.
 
 ## Level schema
 
@@ -172,7 +173,7 @@ The core is DOM-free. A plugin only implements the `Renderer` interface and maps
 5. **Share / verify runs** with the seed codec:
 
    ```ts
-   const seed = SeedCodec.encode(level.id, inputs);
+   const seed = SeedCodec.encode(level, inputs);
    const { state, hash } = SeedCodec.replay(seed, level); // asserts identical hash
    ```
 

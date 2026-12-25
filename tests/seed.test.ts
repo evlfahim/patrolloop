@@ -9,12 +9,14 @@ function loadLevel(id: string): Level {
 
 describe('SeedCodec', () => {
   it('round-trips encode/decode', () => {
+    const level = loadLevel('level-1');
     const input: Input[] = ['right', 'right', 'down', 'wait', 'left'];
-    const seed = SeedCodec.encode('level-1', input);
+    const seed = SeedCodec.encode(level, input);
     expect(seed).toMatch(/^[A-Za-z0-9_-]+$/);
     const decoded = SeedCodec.decode(seed);
     expect(decoded.levelId).toBe('level-1');
     expect(decoded.input).toEqual(input);
+    expect(decoded.hash).toMatch(/^[0-9a-f]{8}$/);
   });
 
   it('decoded seed reproduces identical state hash', () => {
@@ -25,10 +27,26 @@ describe('SeedCodec', () => {
       let state = engine.initialState();
       for (const i of input) state = engine.step(state, i);
       const hash = engine.stateHash(state);
-      const seed = SeedCodec.encode(level.id, input);
+      const seed = SeedCodec.encode(level, input);
       const replayed = SeedCodec.replay(seed, level);
       expect(replayed.hash).toBe(hash);
     }
+  });
+
+  it('replay asserts embedded hash: tampered seed is rejected', () => {
+    const level = loadLevel('level-1');
+    const input: Input[] = ['right', 'right', 'down'];
+    const seed = SeedCodec.encode(level, input);
+    const decoded = SeedCodec.decode(seed);
+    const replayed = SeedCodec.replay(seed, level);
+    expect(replayed.hash).toBe(decoded.hash);
+    // tamper: craft a payload with a wrong hash and re-encode with a local base64url codec
+    const payload = { v: 2, level: level.id, input: 'rrd', hash: '00000000' };
+    const bytes = new TextEncoder().encode(JSON.stringify(payload));
+    let bin = '';
+    for (const b of bytes) bin += String.fromCharCode(b);
+    const tampered = btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    expect(() => SeedCodec.replay(tampered, level)).toThrow(/hash mismatch/);
   });
 
   it('rejects malformed seeds', () => {
@@ -38,7 +56,7 @@ describe('SeedCodec', () => {
 
   it('rejects seed for wrong level', () => {
     const level = loadLevel('level-1');
-    const seed = SeedCodec.encode('level-2', ['right']);
+    const seed = SeedCodec.encode(loadLevel('level-2'), ['right']);
     expect(() => SeedCodec.replay(seed, level)).toThrow();
   });
 });
@@ -51,7 +69,7 @@ describe('SeedCodec Buffer-less context', () => {
       const mod = await import('../src/core/seed');
       const level = loadLevel('level-1');
       const input: Input[] = ['right', 'right', 'down', 'wait'];
-      const seed = mod.SeedCodec.encode(level.id, input);
+      const seed = mod.SeedCodec.encode(level, input);
       expect(seed).toMatch(/^[A-Za-z0-9_-]+$/);
       const decoded = mod.SeedCodec.decode(seed);
       expect(decoded.input).toEqual(input);
