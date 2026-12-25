@@ -1,5 +1,17 @@
 export interface Vec { x: number; y: number }
 
+export type Facing = 'up' | 'down' | 'left' | 'right';
+export type Input = 'up' | 'down' | 'left' | 'right' | 'wait';
+
+export interface ScheduleEntry { x: number; y: number; facing: Facing }
+
+export interface GuardSpec {
+  id: string;
+  type: 'patrol' | 'tracker';
+  period: number;
+  schedule: ScheduleEntry[];
+}
+
 export interface Level {
   id: string;
   name: string;
@@ -8,9 +20,11 @@ export interface Level {
   start: Vec;
   exit: Vec;
   walls: Vec[];
+  doors: Vec[];
+  terminals: Vec[];
+  guards: GuardSpec[];
+  referenceSolution?: Input[];
 }
-
-export type Input = 'up' | 'down' | 'left' | 'right' | 'wait';
 
 export interface GameState {
   tick: number;

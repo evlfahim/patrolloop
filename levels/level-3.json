@@ -1,0 +1,133 @@
+{
+  "id": "level-3",
+  "name": "Twin Patrol",
+  "width": 10,
+  "height": 8,
+  "start": {
+    "x": 0,
+    "y": 0
+  },
+  "exit": {
+    "x": 9,
+    "y": 7
+  },
+  "walls": [
+    {
+      "x": 2,
+      "y": 0
+    },
+    {
+      "x": 2,
+      "y": 1
+    },
+    {
+      "x": 2,
+      "y": 2
+    },
+    {
+      "x": 6,
+      "y": 3
+    },
+    {
+      "x": 6,
+      "y": 4
+    },
+    {
+      "x": 6,
+      "y": 5
+    },
+    {
+      "x": 4,
+      "y": 6
+    },
+    {
+      "x": 5,
+      "y": 6
+    }
+  ],
+  "doors": [
+    {
+      "x": 2,
+      "y": 3
+    }
+  ],
+  "terminals": [
+    {
+      "x": 1,
+      "y": 7
+    },
+    {
+      "x": 8,
+      "y": 0
+    }
+  ],
+  "guards": [
+    {
+      "id": "g1",
+      "type": "patrol",
+      "period": 4,
+      "schedule": [
+        {
+          "x": 3,
+          "y": 0,
+          "facing": "right"
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "facing": "right"
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "facing": "down"
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "facing": "down"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "patrol",
+      "period": 3,
+      "schedule": [
+        {
+          "x": 7,
+          "y": 6,
+          "facing": "right"
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "facing": "right"
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "facing": "down"
+        }
+      ]
+    }
+  ],
+  "referenceSolution": [
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right"
+  ]
+}

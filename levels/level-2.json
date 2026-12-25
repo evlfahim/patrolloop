@@ -1,0 +1,120 @@
+{
+  "id": "level-2",
+  "name": "Doorway",
+  "width": 8,
+  "height": 6,
+  "start": {
+    "x": 0,
+    "y": 0
+  },
+  "exit": {
+    "x": 7,
+    "y": 5
+  },
+  "walls": [
+    {
+      "x": 3,
+      "y": 0
+    },
+    {
+      "x": 3,
+      "y": 1
+    },
+    {
+      "x": 3,
+      "y": 2
+    },
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 5,
+      "y": 2
+    },
+    {
+      "x": 5,
+      "y": 3
+    },
+    {
+      "x": 5,
+      "y": 4
+    }
+  ],
+  "doors": [
+    {
+      "x": 3,
+      "y": 4
+    }
+  ],
+  "terminals": [
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 6,
+      "y": 0
+    }
+  ],
+  "guards": [
+    {
+      "id": "g1",
+      "type": "patrol",
+      "period": 4,
+      "schedule": [
+        {
+          "x": 4,
+          "y": 0,
+          "facing": "down"
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "facing": "down"
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "facing": "down"
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "facing": "up"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "tracker",
+      "period": 2,
+      "schedule": [
+        {
+          "x": 6,
+          "y": 4,
+          "facing": "left"
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "facing": "up"
+        }
+      ]
+    }
+  ],
+  "referenceSolution": [
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right"
+  ]
+}

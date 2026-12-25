@@ -8,11 +8,12 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "validate": "vitest run --dir tests",
+    "validate": "tsx scripts/validate.ts levels",
     "solve": "vitest run --dir tests",
-    "verify": "npm test"
+    "verify": "npm test && npm run validate"
   },
   "devDependencies": {
+    "tsx": "^4.23.16",
     "typescript": "~7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
