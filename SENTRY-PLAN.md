@@ -33,7 +33,7 @@ TypeScript + Node 20 · Vite · plain Canvas 2D + DOM (no framework) · vitest f
 Core is DOM-free: `src/core` exports `PatrolLoopEngine` (loadLevel, step, getState, stateHash), `Solver`, and `SeedCodec`, with rendering injected through a small `Renderer` interface. A plugin wrapper only implements that interface and maps host input to `step()` — e.g. an Obsidian/Godot/VS Code plugin does `new PatrolLoopEngine(level).mount(hostEl, {renderer: new CanvasRenderer(hostEl)})`, so the same simulation powers the web game and any host without forking logic. `packages/core` is published standalone as `@patrolloop/core`.
 
 ## Steps
-- [ ] 1. Scaffold the repo: Vite + TS + vitest, `src/core` (no DOM) and `src/ui`, tsconfig path aliases, and a smoke test asserting `step()` purity — verify with `npm test`
+- [x] 1. Scaffold the repo: Vite + TS + vitest, `src/core` (no DOM) and `src/ui`, tsconfig path aliases, and a smoke test asserting `step()` purity — verify with `npm test`
 - [ ] 2. Define the level JSON schema and a validator (walls, doors, terminals, exit, guard schedules, reference solutions); add 3 fixture levels — verify with `npm run validate levels/`
 - [ ] 3. Implement the pure tick engine with a fixed system order and a `stateHash()`; test that identical level + input string yields identical hashes across 100 random inputs
 - [ ] 4. Implement guard schedules: cyclic timetable lookup, facing interpolation, and vision cone geometry — test guard position/facing at every tick for `t` in `0..3P`
