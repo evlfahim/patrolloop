@@ -40,7 +40,7 @@ Core is DOM-free: `src/core` exports `PatrolLoopEngine` (loadLevel, step, getSta
 - [x] 5. Implement Bresenham LOS, noise radius, and the alert countdown detection rules (no instant chase) — test caught/not-caught fixtures for each rule
 - [x] 6. Implement the trail: capacity-limited breadcrumb ring with decay, plus tracker guards that BFS-follow the freshest trail — test that a baited tracker deviates from schedule by ≥3 ticks
 - [x] 7. Build the headless solver over (player cell, tick mod P, trail hash) with A*; assert every fixture level is solvable and report minimal ticks — verify with `npm run solve -- --all`
-- [ ] 8. Write the seed codec (level id + input string → URL-safe compact string) and a round-trip test asserting decoded seeds reproduce the same state hash — verify with `npm test`
+- [x] 8. Write the seed codec (level id + input string → URL-safe compact string) and a round-trip test asserting decoded seeds reproduce the same state hash — verify with `npm test`
 - [ ] 9. Build the Canvas renderer: grid, walls, doors, guards, cones, trail, plus fixed-timestep tick-locked animation so visuals can never desync the sim — verify by hand and with a headless frame-snapshot test
 - [ ] 10. Build the timeline scrubber UI: per-guard ribbon of future cells, draggable playhead, and a preview-only mode that does not mutate committed state — test that scrubbing leaves `stateHash` unchanged
 - [ ] 11. Add planning mode: record a planned input string, ghost-simulate forward, commit or rewind, and track rewind cost — test commit/rewind/rewind-then-commit sequences
