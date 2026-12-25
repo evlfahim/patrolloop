@@ -6,14 +6,44 @@ const CHAR_INPUTS: Record<string, Input> = { u: 'up', d: 'down', l: 'left', r: '
 
 export interface SeedPayload { v: 1; level: string; input: string }
 
+const B64_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+const B64_REV: Record<string, number> = Object.fromEntries([...B64_CHARS].map((c, i) => [c, i]));
+
 function toBase64Url(s: string): string {
-  return Buffer.from(s, 'utf8').toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const bytes = new TextEncoder().encode(s);
+  let out = '';
+  for (let i = 0; i < bytes.length; i += 3) {
+    const b0 = bytes[i];
+    const b1 = i + 1 < bytes.length ? bytes[i + 1] : 0;
+    const b2 = i + 2 < bytes.length ? bytes[i + 2] : 0;
+    const n = (b0 << 16) | (b1 << 8) | b2;
+    out += B64_CHARS[(n >> 18) & 63];
+    out += B64_CHARS[(n >> 12) & 63];
+    out += i + 1 < bytes.length ? B64_CHARS[(n >> 6) & 63] : '=';
+    out += i + 2 < bytes.length ? B64_CHARS[n & 63] : '=';
+  }
+  return out.replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 }
 
 function fromBase64Url(s: string): string {
   const b64 = s.replace(/-/g, '+').replace(/_/g, '/');
   const pad = b64.length % 4 === 0 ? '' : '='.repeat(4 - (b64.length % 4));
-  return Buffer.from(b64 + pad, 'base64').toString('utf8');
+  const padded = b64 + pad;
+  const bytes: number[] = [];
+  for (let i = 0; i < padded.length; i += 4) {
+    const c0 = B64_REV[padded[i]];
+    const c1 = B64_REV[padded[i + 1]];
+    const c2 = padded[i + 2] === '=' ? 0 : B64_REV[padded[i + 2]];
+    const c3 = padded[i + 3] === '=' ? 0 : B64_REV[padded[i + 3]];
+    if (c0 === undefined || c1 === undefined || c2 === undefined || c3 === undefined) {
+      throw new Error('Invalid seed: bad base64url');
+    }
+    const n = (c0 << 18) | (c1 << 12) | (c2 << 6) | c3;
+    bytes.push((n >> 16) & 0xff);
+    if (padded[i + 2] !== '=') bytes.push((n >> 8) & 0xff);
+    if (padded[i + 3] !== '=') bytes.push(n & 0xff);
+  }
+  return new TextDecoder().decode(new Uint8Array(bytes));
 }
 
 export class SeedCodec {

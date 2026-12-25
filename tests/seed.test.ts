@@ -33,12 +33,35 @@ describe('SeedCodec', () => {
 
   it('rejects malformed seeds', () => {
     expect(() => SeedCodec.decode('!!!not-base64!!!')).toThrow();
-    expect(() => SeedCodec.decode(Buffer.from('{"v":2}').toString('base64url'))).toThrow();
+    expect(() => SeedCodec.decode('eyJ2IjoyLCJsZXZlbCI6ImxheSJ9')).toThrow();
   });
 
   it('rejects seed for wrong level', () => {
     const level = loadLevel('level-1');
     const seed = SeedCodec.encode('level-2', ['right']);
     expect(() => SeedCodec.replay(seed, level)).toThrow();
+  });
+});
+
+describe('SeedCodec Buffer-less context', () => {
+  it('encode/decode/replay work with Buffer undefined', async () => {
+    const original = (globalThis as any).Buffer;
+    (globalThis as any).Buffer = undefined;
+    try {
+      const mod = await import('../src/core/seed');
+      const level = loadLevel('level-1');
+      const input: Input[] = ['right', 'right', 'down', 'wait'];
+      const seed = mod.SeedCodec.encode(level.id, input);
+      expect(seed).toMatch(/^[A-Za-z0-9_-]+$/);
+      const decoded = mod.SeedCodec.decode(seed);
+      expect(decoded.input).toEqual(input);
+      const replayed = mod.SeedCodec.replay(seed, level);
+      const engine = new PatrolLoopEngine(level);
+      let state = engine.initialState();
+      for (const i of input) state = engine.step(state, i);
+      expect(replayed.hash).toBe(engine.stateHash(state));
+    } finally {
+      (globalThis as any).Buffer = original;
+    }
   });
 });
