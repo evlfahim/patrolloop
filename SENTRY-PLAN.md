@@ -44,6 +44,6 @@ Core is DOM-free: `src/core` exports `PatrolLoopEngine` (loadLevel, step, getSta
 - [x] 9. Build the Canvas renderer: grid, walls, doors, guards, cones, trail, plus fixed-timestep tick-locked animation so visuals can never desync the sim — verify by hand and with a headless frame-snapshot test
 - [x] 10. Build the timeline scrubber UI: per-guard ribbon of future cells, draggable playhead, and a preview-only mode that does not mutate committed state — test that scrubbing leaves `stateHash` unchanged
 - [x] 11. Add planning mode: record a planned input string, ghost-simulate forward, commit or rewind, and track rewind cost — test commit/rewind/rewind-then-commit sequences
-- [ ] 12. Add scoring, level select, and a win screen showing seed, ticks, trail length, bait deviation and prediction accuracy, with a copy-seed button — test the score function against fixture runs
+- [x] 12. Add scoring, level select, and a win screen showing seed, ticks, trail length, bait deviation and prediction accuracy, with a copy-seed button — test the score function against fixture runs
 - [ ] 13. Add the F1 QA overlay and turn-by-turn trace log, then wire CI: `npm run verify` = tests + solver over all levels + headless replay of every reference solution — verify with `npm run verify`
 - [ ] 14. Write the README: how to run and test, controls, seed format, level schema, architecture diagram, and step-by-step instructions for wrapping `@patrolloop/core` as a plugin via the `Renderer` interface
