@@ -37,7 +37,7 @@ Core is DOM-free: `src/core` exports `PatrolLoopEngine` (loadLevel, step, getSta
 - [x] 2. Define the level JSON schema and a validator (walls, doors, terminals, exit, guard schedules, reference solutions); add 3 fixture levels — verify with `npm run validate levels/`
 - [x] 3. Implement the pure tick engine with a fixed system order and a `stateHash()`; test that identical level + input string yields identical hashes across 100 random inputs
 - [x] 4. Implement guard schedules: cyclic timetable lookup, facing interpolation, and vision cone geometry — test guard position/facing at every tick for `t` in `0..3P`
-- [ ] 5. Implement Bresenham LOS, noise radius, and the alert countdown detection rules (no instant chase) — test caught/not-caught fixtures for each rule
+- [x] 5. Implement Bresenham LOS, noise radius, and the alert countdown detection rules (no instant chase) — test caught/not-caught fixtures for each rule
 - [ ] 6. Implement the trail: capacity-limited breadcrumb ring with decay, plus tracker guards that BFS-follow the freshest trail — test that a baited tracker deviates from schedule by ≥3 ticks
 - [ ] 7. Build the headless solver over (player cell, tick mod P, trail hash) with A*; assert every fixture level is solvable and report minimal ticks — verify with `npm run solve -- --all`
 - [ ] 8. Write the seed codec (level id + input string → URL-safe compact string) and a round-trip test asserting decoded seeds reproduce the same state hash — verify with `npm test`
