@@ -10,7 +10,8 @@
     "test": "vitest run",
     "validate": "tsx scripts/validate.ts levels",
     "solve": "tsx scripts/solve.ts levels",
-    "verify": "npm test && npm run validate"
+    "verify": "npm test && npm run validate && npm run solve -- --all && npm run replay",
+    "replay": "tsx scripts/replay.ts levels"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

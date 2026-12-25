@@ -8,3 +8,4 @@ export * from './seed';
 export * from './renderer';
 export * from './planning';
 export * from './scoring';
+export * from './qa';
