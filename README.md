@@ -44,7 +44,8 @@ The tick loop runs at a fixed timestep (4 ticks/sec); rendering interpolates bet
 - **Baiting is measurable** — a tracker's deviation from its published schedule is counted and displayed.
 - **Deterministic detection** — vision cone + Bresenham LOS + noise radius, with an alert countdown instead of instant chase; you always know exactly how many ticks you have.
 - **Timeline scrubber** — drag a playhead across the next N ticks to preview every guard's cell and cone without committing a move.
-- **Planning mode** — record a planned input string, ghost-simulate it forward, then commit or rewind (rewinds cost score, not freedom).
+- **Planning mode** — record a planned input string, ghost-simulate it forward, then commit or rewind (rewinds cost score, not freedom). Wired into the UI via the `P` key: arrows/WASD record, Space waits, Enter commits, Backspace rewinds, Esc exits.
+- **Foresight overlay** — live per-guard published-vs-actual comparison with accuracy readout (`src/ui/foresight-ui.ts`, backed by `buildForesightReport` in `src/core/foresight.ts`).
 - **Headless solver** — A* over (player cell, tick mod P, trail hash, tracker positions, deviation) proves each level solvable and reports minimal ticks.
 - **Seed codec** — level id + input string → compact URL-safe seed; decode-and-verify asserts identical state hash.
 
@@ -121,7 +122,8 @@ Levels are JSON files in `levels/`, validated by `npm run validate`:
 │  tick-loop.ts     fixed-timestep loop; renders via Renderer, never mutates │
 │  canvas-renderer.ts  Canvas 2D drawing (grid, walls, doors, guards, cones) │
 │  timeline.ts / timeline-ui.ts  scrubber ribbon + preview-only playhead     │
-│  (planning is core-only: PlanningSession)                                  │
+│  foresight-ui.ts  Foresight overlay (published vs actual)                  │
+│  planning-ui.ts   Planning mode surface (record/ghost/commit/rewind)        │
 │  win-screen.ts    score, seed + copy-seed, replay/level-select             │
 │  level-select.ts  DOM level picker                                         │
 │  qa-overlay.ts    F1 overlay                                               │

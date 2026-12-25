@@ -50,4 +50,4 @@ Core is DOM-free: `src/core` exports `PatrolLoopEngine` (loadLevel, step, getSta
 - [x] 15. Replace Node `Buffer` in src/core/seed.ts with TextEncoder + base64url (or a tiny polyfill-free encoder) so seed encode/decode/replay works in the browser bundle, and add a test that runs the bundled path in a Buffer-less context
 - [x] 16. Replace Node Buffer in seed.ts with a browser-safe base64url codec and make SeedCodec.replay itself assert the decoded state hash.
 - [x] 17. Wire PlanningSession into the UI: a record/ghost-simulate/commit/rewind surface with visible rewind cost and a keyboard path to enter planning mode
-- [ ] 18. Wire PlanningSession into the UI (record/ghost-simulate/commit/rewind with cost) and add a foresight overlay comparing predicted vs actual guard positions.
+- [x] 18. Wire PlanningSession into the UI (record/ghost-simulate/commit/rewind with cost) and add a foresight overlay comparing predicted vs actual guard positions.

@@ -9,3 +9,4 @@ export * from './renderer';
 export * from './planning';
 export * from './scoring';
 export * from './qa';
+export * from './foresight';

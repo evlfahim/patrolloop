@@ -7,6 +7,7 @@ import { WinScreen } from './win-screen';
 import { LevelSelect } from './level-select';
 import { QaOverlay } from './qa-overlay';
 import { PlanningUI } from './planning-ui';
+import { ForesightUI } from './foresight-ui';
 import level1 from '../../levels/level-1.json';
 import level2 from '../../levels/level-2.json';
 import level3 from '../../levels/level-3.json';
@@ -17,6 +18,7 @@ let currentLoop: TickLoop | null = null;
 let currentInputHistory: Input[] = [];
 let qaOverlay: QaOverlay | null = null;
 let planningUI: PlanningUI | null = null;
+let foresightUI: ForesightUI | null = null;
 let totalRewinds = 0;
 const keyMap: Record<string, Input> = {
   ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
@@ -89,6 +91,7 @@ function mountGame(level: Level): void {
   if (currentLoop) { currentLoop.stop(); currentLoop = null; }
   qaOverlay = null;
   planningUI = null;
+  foresightUI = null;
   totalRewinds = 0;
   currentLoopLevel = level;
   app!.innerHTML = `
@@ -98,6 +101,7 @@ function mountGame(level: Level): void {
       <p id="status">tick 0 · playing</p>
       <p class="hint">Arrow keys / WASD to move · Space to wait · P for planning mode · F1 for QA</p>
       <div id="planning"></div>
+      <div id="foresight"></div>
       <div id="timeline"></div>
       <div id="overlay"></div>
       <div id="qa"></div>
@@ -114,6 +118,7 @@ function mountGame(level: Level): void {
     onState: (s) => {
       status.textContent = `tick ${s.tick} · ${s.status} · hash ${new PatrolLoopEngine(level).stateHash(s)}`;
       timeline?.refresh(s);
+      foresightUI?.refresh(s);
       qaOverlay?.refresh(s);
       if (s.status !== 'playing' && !winScreen) {
         const score = computeScore(level, currentInputHistory, totalRewinds);
@@ -125,6 +130,8 @@ function mountGame(level: Level): void {
     },
   });
   const timeline = new TimelineUI(level, loop.getState(), app!.querySelector<HTMLDivElement>('#timeline')!);
+  foresightUI = new ForesightUI(level, app!.querySelector<HTMLDivElement>('#foresight')!);
+  foresightUI.refresh(loop.getState());
   qaOverlay = new QaOverlay(level, app!.querySelector<HTMLDivElement>('#qa')!);
   currentLoop = loop;
   loop.start();
@@ -134,6 +141,7 @@ function mountLevelSelect(): void {
   if (currentLoop) { currentLoop.stop(); currentLoop = null; }
   qaOverlay = null;
   planningUI = null;
+  foresightUI = null;
   currentLoopLevel = null;
   app!.innerHTML = '';
   new LevelSelect(app!, levels, { onPick: (level) => mountGame(level) });
