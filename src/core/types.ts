@@ -26,8 +26,14 @@ export interface Level {
   referenceSolution?: Input[];
 }
 
+export interface TrailEntry { x: number; y: number; tick: number }
+
+export interface AlertState { guardId: string; ticksLeft: number }
+
 export interface GameState {
   tick: number;
   player: Vec;
   status: 'playing' | 'won' | 'lost';
+  trail: TrailEntry[];
+  alert: AlertState | null;
 }

@@ -9,6 +9,7 @@ const demoLevel: Level = {
   start: { x: 0, y: 0 },
   exit: { x: 7, y: 5 },
   walls: [{ x: 3, y: 0 }, { x: 3, y: 1 }, { x: 3, y: 2 }],
+  doors: [], terminals: [], guards: [],
 };
 
 const engine = PatrolLoopEngine.loadLevel(demoLevel);

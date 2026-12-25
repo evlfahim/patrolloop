@@ -13,6 +13,7 @@
     "verify": "npm test && npm run validate"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
     "typescript": "~7.1.2",
     "vite": "^8.4.5",
