@@ -1,4 +1,5 @@
 import type { GameState, Input, Level, Vec, Facing, ScheduleEntry } from './types';
+import { scheduleEntryAt } from './schedules';
 
 const DELTAS: Record<Exclude<Input, 'wait'>, Vec> = {
   up: { x: 0, y: -1 },
@@ -44,8 +45,7 @@ export class PatrolLoopEngine {
   guardAt(guardId: string, tick: number): ScheduleEntry | null {
     const g = this.level.guards.find(g => g.id === guardId);
     if (!g) return null;
-    const idx = ((tick % g.period) + g.period) % g.period;
-    return g.schedule[idx % g.schedule.length];
+    return scheduleEntryAt(g, tick);
   }
 
   guardsAt(tick: number): { id: string; type: string; entry: ScheduleEntry }[] {
