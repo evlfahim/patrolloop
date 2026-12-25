@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "validate": "tsx scripts/validate.ts levels",
-    "solve": "vitest run --dir tests",
+    "solve": "tsx scripts/solve.ts levels",
     "verify": "npm test && npm run validate"
   },
   "devDependencies": {
