@@ -46,4 +46,4 @@ Core is DOM-free: `src/core` exports `PatrolLoopEngine` (loadLevel, step, getSta
 - [x] 11. Add planning mode: record a planned input string, ghost-simulate forward, commit or rewind, and track rewind cost — test commit/rewind/rewind-then-commit sequences
 - [x] 12. Add scoring, level select, and a win screen showing seed, ticks, trail length, bait deviation and prediction accuracy, with a copy-seed button — test the score function against fixture runs
 - [x] 13. Add the F1 QA overlay and turn-by-turn trace log, then wire CI: `npm run verify` = tests + solver over all levels + headless replay of every reference solution — verify with `npm run verify`
-- [ ] 14. Write the README: how to run and test, controls, seed format, level schema, architecture diagram, and step-by-step instructions for wrapping `@patrolloop/core` as a plugin via the `Renderer` interface
+- [x] 14. Write the README: how to run and test, controls, seed format, level schema, architecture diagram, and step-by-step instructions for wrapping `@patrolloop/core` as a plugin via the `Renderer` interface
