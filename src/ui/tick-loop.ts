@@ -6,6 +6,8 @@ export interface TickLoopOptions {
   /** Ticks per second. Fixed timestep; visuals interpolate between ticks. */
   ticksPerSecond?: number;
   onState?: (state: GameState) => void;
+  /** Called with the input actually consumed on each tick. */
+  onInput?: (input: Input) => void;
 }
 
 /**
@@ -20,6 +22,7 @@ export class TickLoop {
   private prevState: GameState | null = null;
   private ticksPerSecond: number;
   private onState?: (state: GameState) => void;
+  private onInput?: (input: Input) => void;
   private rafId: number | null = null;
   private lastTime = 0;
   private accumulator = 0;
@@ -33,6 +36,7 @@ export class TickLoop {
     this.state = this.engine.initialState();
     this.ticksPerSecond = opts.ticksPerSecond ?? 4;
     this.onState = opts.onState;
+    this.onInput = opts.onInput;
   }
 
   getState(): GameState { return this.engine.getState(this.state); }
@@ -44,6 +48,7 @@ export class TickLoop {
   advance(input: Input = 'wait'): GameState {
     this.prevState = this.state;
     this.state = this.engine.step(this.state, input);
+    this.onInput?.(input);
     this.onState?.(this.getState());
     return this.getState();
   }

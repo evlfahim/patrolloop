@@ -7,3 +7,4 @@ export * from './solver';
 export * from './seed';
 export * from './renderer';
 export * from './planning';
+export * from './scoring';
