@@ -78,6 +78,23 @@ export class TickLoop {
     this.rafId = requestAnimationFrame(frame);
   }
 
+  pause(): void {
+    this.running = false;
+    if (this.rafId !== null) cancelAnimationFrame(this.rafId);
+    this.rafId = null;
+  }
+
+  resume(): void {
+    if (this.running || this.state.status !== 'playing') return;
+    this.start();
+  }
+
+  /** Replace the committed state (e.g. after a planning-mode commit). */
+  setState(state: GameState): void {
+    this.state = this.engine.getState(state);
+    this.prevState = null;
+  }
+
   stop(): void {
     this.running = false;
     if (this.rafId !== null) cancelAnimationFrame(this.rafId);
